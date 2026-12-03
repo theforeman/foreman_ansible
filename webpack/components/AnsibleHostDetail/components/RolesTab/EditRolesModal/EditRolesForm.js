@@ -4,7 +4,8 @@ import PropTypes from 'prop-types';
 import { isEqual } from 'lodash';
 import { useMutation } from '@apollo/client';
 
-import { Button, Modal, Spinner } from '@patternfly/react-core';
+import { Button, Spinner } from '@patternfly/react-core';
+import { Modal } from '@patternfly/react-core/deprecated';
 import { encodeId } from '../../../../../globalIdHelper';
 import assignAnsibleRoles from '../../../../../graphql/mutations/assignAnsibleRoles.gql';
 import withLoading from '../../../../withLoading';

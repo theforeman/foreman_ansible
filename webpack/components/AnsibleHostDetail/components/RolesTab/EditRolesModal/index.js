@@ -2,15 +2,14 @@ import React from 'react';
 import { translate as __ } from 'foremanReact/common/I18n';
 import PropTypes from 'prop-types';
 
-import { Modal, Button } from '@patternfly/react-core';
+import { Button } from '@patternfly/react-core';
+import { Modal } from '@patternfly/react-core/deprecated';
 import { useQuery } from '@apollo/client';
 
 import EditRolesForm from './EditRolesForm';
 
 import availableAnsibleRoles from '../../../../../graphql/queries/hostAvailableAnsibleRoles.gql';
 import { encodeId } from '../../../../../globalIdHelper';
-
-import './EditRolesModal.scss';
 
 const EditRolesModal = ({
   assignedRoles,

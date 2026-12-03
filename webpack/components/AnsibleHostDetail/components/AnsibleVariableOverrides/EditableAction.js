@@ -107,23 +107,21 @@ const EditableAction = ({
           })}
         >
           <Button
+            icon={<TimesIcon />}
             variant="plain"
             onClick={onClose}
             isDisabled={state.working}
             aria-label="Cancel editing override button"
             ouiaId="cancel-editing-override-button"
-          >
-            <TimesIcon />
-          </Button>
+          />
           <Button
+            icon={<CheckIcon />}
             variant="plain"
             onClick={onSubmit}
             isDisabled={state.working || hasError(state)}
             aria-label="Submit editing override button"
             ouiaId="submit-editing-override-button"
-          >
-            <CheckIcon />
-          </Button>
+          />
           <span className={!state.working ? 'hideElement' : ''}>
             <Spinner size="md" />
           </span>
@@ -135,13 +133,12 @@ const EditableAction = ({
           })}
         >
           <Button
+            icon={<PencilAltIcon />}
             onClick={onOpen}
             variant="plain"
             aria-label="Edit override button"
             ouiaId="edit-override-button"
-          >
-            <PencilAltIcon />
-          </Button>
+          />
         </div>
       </div>
     </React.Fragment>
