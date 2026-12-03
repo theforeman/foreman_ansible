@@ -6,13 +6,8 @@ import { Formik, Field as FormikField } from 'formik';
 import { useMutation } from '@apollo/client';
 import { translate as __ } from 'foremanReact/common/I18n';
 
-import {
-  Modal,
-  Button,
-  ModalVariant,
-  Spinner,
-  Form as PfForm,
-} from '@patternfly/react-core';
+import { Button, Spinner, Form as PfForm } from '@patternfly/react-core';
+import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import {
   onSubmit,
   createValidationSchema,

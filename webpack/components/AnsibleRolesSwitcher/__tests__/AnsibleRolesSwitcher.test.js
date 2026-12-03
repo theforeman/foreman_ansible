@@ -49,7 +49,7 @@ describe('AnsibleRolesSwitcher', () => {
       <AnsibleRolesSwitcher {...defaultProps} loading />
     );
 
-    expect(container.querySelector('.pf-v5-c-spinner')).toBeInTheDocument();
+    expect(container.querySelector('.pf-v6-c-spinner')).toBeInTheDocument();
     expect(
       screen.queryByText('Available Ansible roles')
     ).not.toBeInTheDocument();
