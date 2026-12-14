@@ -34,12 +34,12 @@ describe('AnsibleVariableOverrides', () => {
     );
     await waitFor(tick);
     userEvent.click(screen.getAllByRole('button', { name: 'Kebab toggle' })[0]);
-    userEvent.click(screen.getByText('Delete'));
+    userEvent.click(screen.getByRole('menuitem', { name: 'Delete' }));
     await waitFor(tick);
     expect(
       screen.getByText('Delete Ansible variable override')
     ).toBeInTheDocument();
-    userEvent.click(screen.getByText('Cancel'));
+    userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     await waitFor(tick);
     expect(
       screen.queryByText('Delete Ansible variable override')
@@ -59,9 +59,9 @@ describe('AnsibleVariableOverrides', () => {
     await waitFor(tick);
     expect(screen.queryByText('21')).toBeInTheDocument();
     userEvent.click(screen.getAllByRole('button', { name: 'Kebab toggle' })[0]);
-    userEvent.click(screen.getByText('Delete'));
+    userEvent.click(screen.getByRole('menuitem', { name: 'Delete' }));
     await waitFor(tick);
-    userEvent.click(screen.getByText('Confirm'));
+    userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
     await waitFor(tick);
     expect(showToast).toHaveBeenCalledWith({
       type: 'success',

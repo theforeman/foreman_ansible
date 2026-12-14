@@ -7,11 +7,14 @@ import { useMutation } from '@apollo/client';
 import { translate as __ } from 'foremanReact/common/I18n';
 
 import {
-  Modal,
   Button,
-  ModalVariant,
   Spinner,
   Form as PfForm,
+  Modal,
+  ModalVariant,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
 } from '@patternfly/react-core';
 import {
   onSubmit,
@@ -45,6 +48,10 @@ const NewRecurringJobModal = props => {
       },
     ],
   });
+
+  if (!props.isOpen) {
+    return null;
+  }
 
   return (
     <Formik
@@ -108,40 +115,43 @@ const NewRecurringJobModal = props => {
         return (
           <Modal
             variant={ModalVariant.small}
-            title={__('Schedule recurring Ansible roles job')}
-            description={modalDescription}
             ouiaId="modal-recurring-ansible-run"
             isOpen={props.isOpen}
             className="foreman-modal modal-high"
-            showClose={false}
-            actions={actions}
             disableFocusTrap
           >
-            <PfForm>
-              <FormikField
-                name="repeat"
-                component={SelectField}
-                label="Repeat"
-                isRequired
-                selectItems={frequencyOpts}
-              />
-              <FormikField
-                name="startTime"
-                component={TimePickerField}
-                label="Start time"
-                isRequired
-                is24Hour
-                width="250px"
-                menuAppendTo={() => document.body}
-              />
-              <FormikField
-                name="startDate"
-                component={DatePickerField}
-                label="Start date"
-                isRequired
-                validators={[rangeValidator]}
-              />
-            </PfForm>
+            <ModalHeader
+              title={__('Schedule recurring Ansible roles job')}
+              description={modalDescription}
+            />
+            <ModalBody>
+              <PfForm>
+                <FormikField
+                  name="repeat"
+                  component={SelectField}
+                  label="Repeat"
+                  isRequired
+                  selectItems={frequencyOpts}
+                />
+                <FormikField
+                  name="startTime"
+                  component={TimePickerField}
+                  label="Start time"
+                  isRequired
+                  is24Hour
+                  width="250px"
+                  menuAppendTo={() => document.body}
+                />
+                <FormikField
+                  name="startDate"
+                  component={DatePickerField}
+                  label="Start date"
+                  isRequired
+                  validators={[rangeValidator]}
+                />
+              </PfForm>
+            </ModalBody>
+            <ModalFooter>{actions}</ModalFooter>
           </Modal>
         );
       }}

@@ -4,7 +4,14 @@ import PropTypes from 'prop-types';
 import { isEqual } from 'lodash';
 import { useMutation } from '@apollo/client';
 
-import { Button, Modal, Spinner } from '@patternfly/react-core';
+import {
+  Button,
+  Spinner,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+} from '@patternfly/react-core';
 import { encodeId } from '../../../../../globalIdHelper';
 import assignAnsibleRoles from '../../../../../graphql/mutations/assignAnsibleRoles.gql';
 import withLoading from '../../../../withLoading';
@@ -48,6 +55,14 @@ const EditRolesForm = props => {
     isEqual(initAvailableOpt.sort(), availableOptions.sort()) &&
     isEqual(initChosenOpt, chosenOptions); // The order of the chosen options is important.
 
+  const {
+    title,
+    description,
+    showClose,
+    ouiaId,
+    ...modalProps
+  } = baseModalProps;
+
   const formActions = [
     <Button
       key="confirm"
@@ -67,12 +82,20 @@ const EditRolesForm = props => {
   }
 
   return (
-    <Modal ouiaId="modal-edit-roles" {...baseModalProps} actions={formActions}>
-      <DualList
-        availableOptions={availableOptions}
-        chosenOptions={chosenOptions}
-        onListChange={onListChange}
-      />
+    <Modal
+      {...modalProps}
+      ouiaId={ouiaId}
+      onClose={showClose ? closeModal : undefined}
+    >
+      <ModalHeader title={title} description={description} />
+      <ModalBody>
+        <DualList
+          availableOptions={availableOptions}
+          chosenOptions={chosenOptions}
+          onListChange={onListChange}
+        />
+      </ModalBody>
+      <ModalFooter>{formActions}</ModalFooter>
     </Modal>
   );
 };

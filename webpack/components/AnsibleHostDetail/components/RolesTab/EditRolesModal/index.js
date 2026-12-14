@@ -2,15 +2,19 @@ import React from 'react';
 import { translate as __ } from 'foremanReact/common/I18n';
 import PropTypes from 'prop-types';
 
-import { Modal, Button } from '@patternfly/react-core';
+import {
+  Button,
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+} from '@patternfly/react-core';
 import { useQuery } from '@apollo/client';
 
 import EditRolesForm from './EditRolesForm';
 
 import availableAnsibleRoles from '../../../../../graphql/queries/hostAvailableAnsibleRoles.gql';
 import { encodeId } from '../../../../../globalIdHelper';
-
-import './EditRolesModal.scss';
 
 const EditRolesModal = ({
   assignedRoles,
@@ -19,17 +23,19 @@ const EditRolesModal = ({
   hostId,
   canEditHost,
 }) => {
+  const description = __(
+    'Add, remove or reorder host assigned Ansible roles. This host has also group assigned roles that are not displayed here and will always be executed prior to host assigned roles.'
+  );
+  const title = __('Edit Ansible Roles');
   const baseModalProps = {
     ouiaId: 'edit-ansible-roles-modal',
     width: '50%',
     isOpen,
     className: 'foreman-modal',
     showClose: false,
-    title: __('Edit Ansible Roles'),
+    title,
     disableFocusTrap: true,
-    description: __(
-      'Add, remove or reorder host assigned Ansible roles. This host has also group assigned roles that are not displayed here and will always be executed prior to host assigned roles.'
-    ),
+    description,
   };
 
   const actions = [
@@ -43,21 +49,29 @@ const EditRolesModal = ({
     </Button>,
   ];
 
-  const emptyWrapper = child => (
+  const wrapModal = (ouiaId, child, footer) => (
     <Modal
-      ouiaId="empty-edit-modal-ansible-roles"
-      {...baseModalProps}
-      actions={actions}
+      ouiaId={ouiaId}
+      width="50%"
+      isOpen={isOpen}
+      className="foreman-modal"
+      disableFocusTrap
     >
-      {child}
+      <ModalHeader title={title} description={description} />
+      <ModalBody>{child}</ModalBody>
+      {footer}
     </Modal>
   );
 
-  const loadingWrapper = child => (
-    <Modal ouiaId="loading-edit-modal-ansible-roles" {...baseModalProps}>
-      {child}
-    </Modal>
-  );
+  const emptyWrapper = child =>
+    wrapModal(
+      'empty-edit-modal-ansible-roles',
+      child,
+      <ModalFooter>{actions}</ModalFooter>
+    );
+
+  const loadingWrapper = child =>
+    wrapModal('loading-edit-modal-ansible-roles', child);
 
   const variables = {
     id: encodeId('Host', hostId),

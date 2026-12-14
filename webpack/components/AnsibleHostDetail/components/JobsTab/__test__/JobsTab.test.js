@@ -157,12 +157,12 @@ describe('JobsTab', () => {
       screen.queryByText('No config job for Ansible roles scheduled')
     ).not.toBeInTheDocument();
     userEvent.click(screen.getAllByRole('button', { name: 'Kebab toggle' })[0]);
-    userEvent.click(screen.getByText('Cancel'));
+    userEvent.click(screen.getByRole('menuitem', { name: 'Cancel' }));
     await waitFor(tick);
     expect(
       screen.getByText('Are you sure you want to cancel Ansible config job?')
     ).toBeInTheDocument();
-    userEvent.click(screen.getByText('Confirm'));
+    userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
     await waitFor(tick);
     await waitFor(tick);
     expect(showToast).toHaveBeenCalledWith({

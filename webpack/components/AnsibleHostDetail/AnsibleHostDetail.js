@@ -25,7 +25,7 @@ const AnsibleHostDetail = ({
             ouiaId="ansible-host-details-tabs"
             onSelect={(evt, subTab) => hashHistory.push(subTab)}
             activeKey={pathname?.split('/')[2]}
-            isSecondary
+            isSubtab
           >
             {SECONDARY_TABS.map(({ key, title }) => (
               <Tab

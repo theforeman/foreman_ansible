@@ -4,8 +4,6 @@ import PropTypes from 'prop-types';
 
 import Skeleton from 'react-loading-skeleton';
 import EmptyState from 'foremanReact/components/common/EmptyState/EmptyStatePattern';
-import { LockIcon } from '@patternfly/react-icons';
-import { EmptyStateIcon } from '@patternfly/react-core';
 import {
   permissionCheck,
   permissionDeniedMsg,
@@ -57,7 +55,7 @@ const withLoading = Component => {
     if (!check.allowed) {
       return emptyWrapper(
         <EmptyState
-          icon={<EmptyStateIcon icon={LockIcon} />}
+          icon="lock"
           header={__('Permission denied')}
           description={permissionDeniedMsg(
             check.permissions.map(item => item.name)
@@ -69,7 +67,7 @@ const withLoading = Component => {
     if (!allowed) {
       return emptyWrapper(
         <EmptyState
-          icon={<EmptyStateIcon icon={LockIcon} />}
+          icon="lock"
           header={__('Permission denied')}
           description={permissionDeniedMsg(requiredPermissions)}
         />

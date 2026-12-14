@@ -1,17 +1,15 @@
-@import 'foremanReact/common/variables';
-
 #ansibleRolesSwitcher {
-  .pf-v5-c-dual-list-selector {
-    margin: var(--pf-v5-global--spacer--md) 0;
+  .pf-v6-c-dual-list-selector {
+    margin: var(--pf-t--global--spacer--md) 0;
   }
 
   .ansible-inherited-roles {
     .ansible-inherited-roles-title {
-      margin: 0 0 var(--pf-v5-global--spacer--sm);
-      font-family: var(--pf-v5-global--FontFamily--text);
-      font-size: var(--pf-v5-global--FontSize--sm);
-      font-weight: var(--pf-v5-global--FontWeight--bold);
-      line-height: var(--pf-v5-global--LineHeight--md);
+      margin: 0 0 var(--pf-t--global--spacer--sm);
+      font-family: var(--pf-t--global--font--family--body);
+      font-size: var(--pf-t--global--font--size--sm);
+      font-weight: var(--pf-t--global--font--weight--heading--bold);
+      line-height: var(--pf-t--global--font--line-height--body);
     }
 
     ul {
@@ -23,18 +21,18 @@
     li {
       padding: 0.5rem 0.75rem;
       margin-bottom: 0.25rem;
-      background-color: var(--pf-v5-global--BackgroundColor--200);
-      color: var(--pf-v5-global--Color--200);
+      background-color: var(--pf-t--global--background--color--secondary--default);
+      color: var(--pf-t--global--text--color--subtle);
       border-radius: 3px;
     }
   }
 
   .ansible-roles-order-info {
     display: flex;
-    gap: var(--pf-v5-global--spacer--sm);
+    gap: var(--pf-t--global--spacer--sm);
     margin: 0;
-    font-size: var(--pf-v5-global--FontSize--sm);
-    color: var(--pf-v5-global--Color--200);
+    font-size: var(--pf-t--global--font--size--sm);
+    color: var(--pf-t--global--text--color--subtle);
 
     .ansible-roles-order-info-icon {
       flex-shrink: 0;

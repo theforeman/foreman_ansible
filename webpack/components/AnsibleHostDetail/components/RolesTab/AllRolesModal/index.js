@@ -3,7 +3,12 @@ import PropTypes from 'prop-types';
 import { useQuery } from '@apollo/client';
 import { translate as __ } from 'foremanReact/common/I18n';
 
-import { Modal, ModalVariant } from '@patternfly/react-core';
+import {
+  Modal,
+  ModalVariant,
+  ModalHeader,
+  ModalBody,
+} from '@patternfly/react-core';
 
 import allAnsibleRolesQuery from '../../../../../graphql/queries/allAnsibleRoles.gql';
 import AllRolesTable from './AllRolesTable';
@@ -14,33 +19,30 @@ import {
 } from '../../../../../helpers/pageParamsHelper';
 
 const AllRolesModal = ({ hostGlobalId, onClose, history }) => {
-  const baseModalProps = {
-    ouiaId: 'modal-ansible-roles',
-    variant: ModalVariant.large,
-    isOpen: true,
-    onClose,
-    className: 'foreman-modal',
-    showClose: true,
-    title: __('All assigned Ansible roles'),
-    disableFocusTrap: true,
-    description: __(
-      'This list consists of host assigned roles and group assigned roles. Group assigned roles will always be executed prior to host assigned roles.'
-    ),
-  };
-
   const paginationKeys = { page: 'page', perPage: 'per_page' };
 
-  const wrapper = child => (
-    <Modal ouiaId="modal-ansible-roles" {...baseModalProps}>
-      {child}
+  const wrapModal = (ouiaId, child) => (
+    <Modal
+      ouiaId={ouiaId}
+      variant={ModalVariant.large}
+      isOpen
+      onClose={onClose}
+      className="foreman-modal"
+      disableFocusTrap
+    >
+      <ModalHeader
+        title={__('All assigned Ansible roles')}
+        description={__(
+          'This list consists of host assigned roles and group assigned roles. Group assigned roles will always be executed prior to host assigned roles.'
+        )}
+      />
+      <ModalBody>{child}</ModalBody>
     </Modal>
   );
 
-  const loadingWrapper = child => (
-    <Modal ouiaId="loading-modal-ansible-roles" {...baseModalProps}>
-      {child}
-    </Modal>
-  );
+  const wrapper = child => wrapModal('modal-ansible-roles', child);
+  const loadingWrapper = child =>
+    wrapModal('loading-modal-ansible-roles', child);
 
   const useFetchFn = () =>
     useQuery(allAnsibleRolesQuery, {

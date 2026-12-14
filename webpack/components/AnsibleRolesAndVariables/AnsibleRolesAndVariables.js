@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import { cellWidth } from '@patternfly/react-table';
-import {
-  Table,
-  TableHeader,
-  TableBody,
-} from '@patternfly/react-table/deprecated';
+import { Table, Thead, Tbody, Tr, Th, Td } from '@patternfly/react-table';
 import {
   Button,
   Toolbar,
@@ -27,10 +22,6 @@ const ImportRolesAndVariablesTable = ({
   onCancel,
   isImporting,
 }) => {
-  const columns = columnsData.map(col => ({
-    ...col,
-    transforms: [cellWidth(10)],
-  }));
   const [rows, setRows] = useState(rowsData);
 
   const [isChecked, setIsChecked] = useState(false);
@@ -94,7 +85,7 @@ const ImportRolesAndVariablesTable = ({
   const renderSelectAll = () => (
     <Toolbar ouiaId="ansible-roles-and-variables-table-toolbar">
       <ToolbarContent>
-        <ToolbarGroup variant="icon-button-group">
+        <ToolbarGroup variant="action-group-plain">
           <ToolbarItem>
             <Checkbox
               ouiaId="ansible-roles-and-variables-table-select-all-checkbox"
@@ -141,13 +132,39 @@ const ImportRolesAndVariablesTable = ({
       <Table
         ouiaId="ansible-roles-and-variables-table"
         aria-label="import roles and variables"
-        onSelect={onSelect}
-        rows={paginatedRows}
-        cells={columns}
-        canSelectAll={false}
       >
-        <TableHeader />
-        <TableBody />
+        <Thead>
+          <Tr ouiaId="row-header">
+            <Th screenReaderText={__('Select row')} />
+            {columnsData.map(col => (
+              <Th key={col.title} width={10}>
+                {col.title}
+              </Th>
+            ))}
+          </Tr>
+        </Thead>
+        <Tbody>
+          {paginatedRows.map((row, rowIndex) => (
+            <Tr key={row.id} ouiaId={`row-${row.id}`}>
+              <Td
+                select={{
+                  rowIndex,
+                  onSelect: (event, isSelected) =>
+                    onSelect(event, isSelected, rowIndex, row),
+                  isSelected: !!row.selected,
+                }}
+              />
+              {row.cells.map((cell, cellIndex) => (
+                <Td
+                  key={`${row.id}-${cellIndex}`}
+                  dataLabel={columnsData[cellIndex].title}
+                >
+                  {cell}
+                </Td>
+              ))}
+            </Tr>
+          ))}
+        </Tbody>
       </Table>
       {renderPagination()}
       {renderSubmitAndCancel()}
