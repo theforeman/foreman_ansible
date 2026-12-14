@@ -21,7 +21,7 @@ const SecondaryTabRoutes = ({ response, router, history }) => (
         <RolesTab
           hostId={response.id}
           history={history}
-          canEditHost={response.permissions.edit_hosts}
+          canEditHost={Boolean(response.permissions?.['edit_hosts'])}
         />
       </TabLayout>
     </Route>
@@ -35,9 +35,13 @@ const SecondaryTabRoutes = ({ response, router, history }) => (
       </TabLayout>
     </Route>
     <Route path={route('inventory')}>
-      <TabLayout>
-        <WrappedAnsibleHostInventory hostId={response.id} />
-      </TabLayout>
+      {response.permissions?.['view_ansible_inventory'] ? (
+        <TabLayout>
+          <WrappedAnsibleHostInventory hostId={response.id} />
+        </TabLayout>
+      ) : (
+        <Redirect to={route('roles')} />
+      )}
     </Route>
     <Route path={route('jobs')}>
       <TabLayout>
