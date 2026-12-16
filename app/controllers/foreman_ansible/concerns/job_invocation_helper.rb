@@ -17,6 +17,19 @@ module ForemanAnsible
               end
         raise ::Foreman::Exception.new(msg)
       end
+
+      private
+
+      def hostgroup_search(hostgroups)
+        groups = Array(hostgroups)
+        message = N_('No matching host groups were selected')
+        raise ::Foreman::Exception.new(message) if groups.any?(&:nil?)
+
+        ids = groups.flat_map(&:subtree_ids).uniq
+        raise ::Foreman::Exception.new(message) if ids.empty?
+
+        "hostgroup_id ^ (#{ids.join(',')})"
+      end
     end
   end
 end
