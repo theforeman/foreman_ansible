@@ -1,8 +1,12 @@
 import React from 'react';
+import { Provider } from 'react-redux';
+import { createMemoryHistory } from 'history';
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
+import APIHelper from 'foremanReact/redux/API/API';
 import {
+  generateStore,
   tick,
   withMockedProvider,
   withReactRouter,
@@ -13,6 +17,7 @@ import {
   mocks,
   hostId,
   allRolesMocks,
+  emptyRolesMocks,
   unauthorizedMocks,
   authorizedMocks,
 } from './RolesTab.fixtures';
@@ -20,9 +25,18 @@ import {
 import RolesTab from '../';
 
 jest.mock('axios');
+jest.mock('foremanReact/redux/API/API');
 const TestComponent = withRedux(withReactRouter(withMockedProvider(RolesTab)));
 
 describe('RolesTab', () => {
+  beforeEach(() => {
+    APIHelper.get.mockResolvedValue({ data: [] });
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
   it('should load Ansible Roles as admin', async () => {
     render(<TestComponent hostId={hostId} mocks={mocks} canEditHost />);
     await waitFor(tick);
@@ -77,5 +91,36 @@ describe('RolesTab', () => {
         'You are not authorized to view the page. Request the following permissions from administrator: view_ansible_roles.'
       )
     ).toBeInTheDocument();
+  });
+
+  it('reloads inherited roles after the host is updated', async () => {
+    APIHelper.get
+      .mockResolvedValueOnce({ data: [] })
+      .mockResolvedValueOnce({ data: [{ id: 1, name: 'inherited.role' }] });
+
+    const store = generateStore();
+    const history = createMemoryHistory();
+    const RenderRolesTab = withReactRouter(withMockedProvider(RolesTab));
+    const rolesAt = hostUpdatedAt => (
+      <Provider store={store}>
+        <RenderRolesTab
+          hostId={hostId}
+          hostUpdatedAt={hostUpdatedAt}
+          history={history}
+          mocks={emptyRolesMocks}
+          canEditHost
+        />
+      </Provider>
+    );
+
+    const { rerender } = render(rolesAt('2026-08-19T10:00:00Z'));
+
+    await waitFor(() => expect(APIHelper.get).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText('View inherited roles')).not.toBeInTheDocument();
+
+    rerender(rolesAt('2026-08-19T10:01:00Z'));
+
+    await waitFor(() => expect(APIHelper.get).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText('View inherited roles')).toBeInTheDocument();
   });
 });
