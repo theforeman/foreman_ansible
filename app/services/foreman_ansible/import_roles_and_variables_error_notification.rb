@@ -25,7 +25,7 @@ module ForemanAnsible
     end
 
     def message
-      _("Failed to import roles and variables Due to: #{@job_error}")
+      format(_('Failed to import roles and variables Due to: %{error}'), error: @job_error)
     end
   end
 end
