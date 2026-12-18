@@ -28,7 +28,7 @@ module ForemanAnsible
     end
 
     def message
-      _("Failed to import playbooks Due to: #{@job_error}")
+      format(_('Failed to import playbooks Due to: %{error}'), error: @job_error)
     end
 
     def links

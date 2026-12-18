@@ -73,7 +73,7 @@ module Api
         end
       rescue StandardError => e
         render_error :custom_error, :status => :unprocessable_entity,
-                                    :locals => { :message => _("Scheduling Report template failed for: #{e.message}") }
+                                    :locals => { :message => format(_('Scheduling Report template failed for: %{error}'), error: e.message) }
       end
 
       def action_permission

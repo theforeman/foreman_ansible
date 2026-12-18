@@ -27,7 +27,7 @@ module ForemanAnsible
 
     def ansible_module_message(log)
       msg_json = parsed_message_json(log)
-      return _("Execution error: #{msg_json['msg']}") if msg_json['failed'].present?
+      return format(_('Execution error: %{message}'), message: msg_json['msg']) if msg_json['failed'].present?
       return msg_json['censored'] if msg_json['censored'].present?
 
       module_action = msg_json.fetch('module', '').delete_prefix('ansible.builtin.').delete_prefix('ansible.legacy.')
@@ -36,27 +36,36 @@ module ForemanAnsible
         msg_json['results'].empty? ? msg_json['msg'] : msg_json['results']
       when 'template'
         get_results(msg_json) do |module_args, result|
-          _("Rendered template #{module_args['_original_basename']} to #{result['dest']}")
+          format(_('Rendered template %{template} to %{destination}'), template: module_args['_original_basename'], destination: result['dest'])
         end
       when 'service'
         get_results(msg_json) do |_, result|
-          _("Service #{result['name']} #{result['state']} (enabled: #{result['enabled']})")
+          format(_('Service %{name} %{state} (enabled: %{enabled})'), name: result['name'], state: result['state'], enabled: result['enabled'])
         end
       when 'group'
         get_results(msg_json) do |_, result|
-          _("User group #{result['name']} #{result['state']}, gid: #{result['gid']}")
+          format(_('User group %{name} %{state}, gid: %{gid}'), name: result['name'], state: result['state'], gid: result['gid'])
         end
       when 'user'
         get_results(msg_json) do |_, result|
-          _("User #{result['name']} #{result['state']}, uid: #{result['uid']}")
+          format(_('User %{name} %{state}, uid: %{uid}'), name: result['name'], state: result['state'], uid: result['uid'])
         end
       when 'cron'
         get_results(msg_json) do |module_args, _|
-          _("Cron job: #{module_args['minute']} #{module_args['hour']} #{module_args['day']} #{module_args['month']} #{module_args['weekday']} #{module_args['job']} (disabled: #{module_args['disabled']})")
+          format(
+            _('Cron job: %{minute} %{hour} %{day} %{month} %{weekday} %{job} (disabled: %{disabled})'),
+            minute: module_args['minute'],
+            hour: module_args['hour'],
+            day: module_args['day'],
+            month: module_args['month'],
+            weekday: module_args['weekday'],
+            job: module_args['job'],
+            disabled: module_args['disabled']
+          )
         end
       when 'copy'
         get_results(msg_json) do |module_args, result|
-          _("Copy #{module_args['_original_basename']} to #{result['dest']}")
+          format(_('Copy %{file} to %{destination}'), file: module_args['_original_basename'], destination: result['dest'])
         end
       when 'command', 'shell'
         msg_json['stdout_lines']
